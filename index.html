@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Parking Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <main class="app-container">
+        <header class="app-header">
+            <div>
+                <h1>Parking Control</h1>
+                <p>Manage your facility with precision</p>
+            </div>
+        </header>
+
+        <section class="dashboard-grid glass-panel" id="dashboardSection">
+            <div class="dash-card">
+                <h3>Available</h3>
+                <p id="dashAvailable" class="dash-value highlight-blue">50</p>
+            </div>
+            <div class="dash-card">
+                <h3>🚗 Cars</h3>
+                <p id="dashCars" class="dash-value">0</p>
+            </div>
+            <div class="dash-card">
+                <h3>🏍️ Bikes</h3>
+                <p id="dashBikes" class="dash-value">0</p>
+            </div>
+            <div class="dash-card">
+                <h3>🚚 Trucks</h3>
+                <p id="dashTrucks" class="dash-value">0</p>
+            </div>
+        </section>
+
+        <section class="glass-panel add-vehicle-section">
+            <div id="fullBanner" class="warning-banner hidden">
+                ⚠️ PARKING IS FULL (MAX 50) ⚠️
+            </div>
+            <h2>New Entry</h2>
+            <form id="addVehicleForm" class="vehicle-form form-grid">
+                <div class="input-group">
+                    <label for="vehicleNumber">Registration Number</label>
+                    <input type="text" id="vehicleNumber" placeholder="e.g. ABC 1234" required autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="vehicleType">Vehicle Type</label>
+                    <select id="vehicleType" required>
+                        <option value="Car">Car</option>
+                        <option value="Bike">Bike</option>
+                        <option value="Truck">Truck</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="ownerName">Owner Name</label>
+                    <input type="text" id="ownerName" placeholder="e.g. John Doe" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="ownerPhone">Phone Number</label>
+                    <input type="tel" id="ownerPhone" placeholder="e.g. 9876543210" autocomplete="off" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                </div>
+                <div class="input-action">
+                    <button type="submit" class="btn-primary" id="parkBtn">
+                        <span class="btn-text">Park Vehicle</span>
+                        <div class="loader hidden"></div>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <div class="view-tabs">
+            <button id="liveTabBtn" class="tab-btn active">🟢 Live Parking</button>
+            <button id="historyTabBtn" class="tab-btn">🗄️ Past History</button>
+        </div>
+
+        <section class="glass-panel table-section" id="liveSection">
+            <div class="table-header">
+                <h2>Currently Parked</h2>
+                <div class="header-actions">
+                    <button id="exportCsvBtn" class="btn-secondary btn-small">⬇️ Export CSV</button>
+                    <div class="stats">
+                        Total: <span id="totalCount">0</span> / 50
+                    </div>
+                </div>
+            </div>
+
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="🔍 Search by Registration or Owner Name..." autocomplete="off">
+            </div>
+            
+            <div class="table-container">
+                <table id="parkingTable">
+                    <thead>
+                        <tr>
+                            <th>Reg. Number</th>
+                            <th>Type</th>
+                            <th>Owner</th>
+                            <th>Phone</th>
+                            <th>Arrival Time</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="parkingTableBody">
+                        <!-- Populated by JS -->
+                        <tr class="empty-row" id="emptyState">
+                            <td colspan="6">No vehicles parked currently.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section class="glass-panel table-section hidden" id="historySection">
+            <div class="table-header">
+                <h2>Past History Log</h2>
+            </div>
+            
+            <div class="table-container">
+                <table id="historyTable">
+                    <thead>
+                        <tr>
+                            <th>Reg. Number</th>
+                            <th>Type</th>
+                            <th>Owner</th>
+                            <th>Arrival Time</th>
+                            <th>Checkout Time</th>
+                            <th>Total Paid</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody">
+                        <!-- Populated by JS -->
+                        <tr class="empty-row" id="emptyHistoryState">
+                            <td colspan="6">No history records found.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal-overlay hidden">
+        <div class="modal-content glass-panel">
+            <h2>Checkout & Billing</h2>
+            <div class="receipt-details">
+                <p><strong>Vehicle:</strong> <span id="receiptVehicle"></span></p>
+                <p><strong>Owner:</strong> <span id="receiptOwner"></span></p>
+                <p><strong>Time Elapsed:</strong> <span id="receiptTime"></span></p>
+                <hr>
+                <h3>Total Cost: <span id="receiptCost" class="cost-highlight"></span></h3>
+            </div>
+            <div class="modal-actions">
+                <button id="printReceiptBtn" class="btn-secondary">🖨️ Print</button>
+                <button id="cancelCheckoutBtn" class="btn-secondary">Cancel</button>
+                <button id="confirmCheckoutBtn" class="btn-primary">Complete Payment</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

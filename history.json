@@ -1,0 +1,32 @@
+[
+  {
+    "id": 3,
+    "number": "ap31cc6314",
+    "type": "Car",
+    "ownerName": "ram",
+    "phone": "985263112",
+    "arrivalTime": "2026-04-17T06:49:56.996Z",
+    "checkoutTime": "2026-04-17T06:50:22.873Z",
+    "totalPaid": "50.12"
+  },
+  {
+    "id": 2,
+    "number": "amem v",
+    "type": "Car",
+    "ownerName": "nv",
+    "phone": "960210632042",
+    "arrivalTime": "2026-04-15T18:48:49.107Z",
+    "checkoutTime": "2026-04-17T06:50:30.173Z",
+    "totalPaid": "770.54"
+  },
+  {
+    "id": 1,
+    "number": "gffkfk",
+    "type": "Car",
+    "ownerName": "nfkf",
+    "phone": "9940640510",
+    "arrivalTime": "2026-04-15T18:19:48.158Z",
+    "checkoutTime": "2026-04-17T06:50:35.020Z",
+    "totalPaid": "780.25"
+  }
+]
