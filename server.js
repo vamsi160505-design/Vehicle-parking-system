@@ -13,7 +13,7 @@ app.use(cors());
 app.use(express.json());
 
 // Serve the frontend site dynamically!
-app.use(express.static(path.join(__dirname, '../frontend')));
+app.use(express.static(__dirname));
 
 const dbPath = path.resolve(__dirname, 'parking.json');
 const historyPath = path.resolve(__dirname, 'history.json');
